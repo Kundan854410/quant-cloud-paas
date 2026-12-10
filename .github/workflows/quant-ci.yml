@@ -1,0 +1,70 @@
+name: Quant CI
+
+# QuantCloud PaaS fork checks: repository manifest, license files, the ADR-023 image
+# license policy for compose files, and composer.json validity.
+# The policy logic lives in .github/scripts/quant_policy_check.py.
+
+on:
+  pull_request:
+  push:
+    branches: [main, next, "feat/**"]
+
+permissions: {}
+
+concurrency:
+  group: quant-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  policy:
+    name: Manifest, notices and image license policy
+    permissions:
+      contents: read
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate REPO_MANIFEST.json
+        run: python3 -m json.tool REPO_MANIFEST.json > /dev/null
+
+      - name: Require LICENSE and NOTICES.txt
+        run: |
+          for f in LICENSE NOTICES.txt; do
+            if [ ! -s "$f" ]; then
+              echo "::error file=$f::$f is missing or empty"
+              exit 1
+            fi
+          done
+
+      - name: Check compose images against ADR-023
+        run: python3 .github/scripts/quant_policy_check.py
+
+  composer:
+    name: Validate composer.json
+    permissions:
+      contents: read
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@2.40.0
+        with:
+          php-version: "8.4"
+          tools: composer
+          coverage: none
+
+      - name: composer validate
+        run: composer validate --no-check-publish

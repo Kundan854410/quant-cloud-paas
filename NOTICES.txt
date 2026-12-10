@@ -1,0 +1,46 @@
+QuantCloud PaaS
+Copyright (c) Quantrinity and contributors (fork modifications only)
+
+This product is a fork of Coolify.
+
+  Upstream project : Coolify
+  Upstream source  : https://github.com/coollabsio/coolify
+  Upstream authors : coolLabs Technologies Bt. (Andras Bacsai) and the Coolify contributors
+  Upstream license : Apache License, Version 2.0
+
+The full text of the Apache License, Version 2.0 is in the LICENSE file at the
+root of this repository. That file is kept unchanged from upstream. All upstream
+copyright, patent, trademark and attribution notices in the source files are
+retained as required by Section 4 of the License.
+
+-------------------------------------------------------------------------------
+Changes made in this fork
+-------------------------------------------------------------------------------
+
+Changes are documentation and repository metadata only, unless a later commit
+says otherwise:
+
+  - README.md rewritten to describe QuantCloud PaaS.
+  - NOTICES.txt added (this file).
+  - REPO_MANIFEST.json added (fork name, brand, domain, upstream, ports).
+  - .env.quantrinity.example added (QuantID OIDC placeholders, no secrets).
+  - .github/workflows/quant-ci.yml and .github/scripts/quant_policy_check.py
+    added (manifest, license-file and image license-policy checks).
+  - .github/workflows/actions.lock lists the new workflow.
+
+Not changed: LICENSE, PHP namespaces (App\...), routes, Blade templates,
+database schema, Docker images, the installer and upgrade scripts, and the
+default application name (config/app.php still defaults APP_NAME to "Coolify").
+
+-------------------------------------------------------------------------------
+Trademarks and non-affiliation
+-------------------------------------------------------------------------------
+
+"Coolify" and the Coolify logo are trademarks of their respective owner.
+QuantCloud PaaS and Quantrinity are not affiliated with, endorsed by, or
+sponsored by coolLabs Technologies Bt. or the Coolify project. The Coolify name
+is used here only to identify the upstream origin of this code, as permitted by
+Section 6 of the Apache License, Version 2.0.
+
+Third-party components bundled by upstream (Composer and npm dependencies,
+service templates under templates/compose) keep their own licenses.

@@ -1,0 +1,11 @@
+{
+  "name": "quant-cloud-paas",
+  "brand": "QuantCloud PaaS",
+  "domain": "cloud.quantrinity.in",
+  "upstream": "coollabsio/coolify",
+  "upstream_license": "Apache-2.0",
+  "ports": {
+    "web": 8000,
+    "realtime": 6001
+  }
+}
